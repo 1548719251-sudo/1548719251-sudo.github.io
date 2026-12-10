@@ -410,6 +410,7 @@ main > section, main > footer { position: relative; z-index: 1; }
 .xp-node.past::before { opacity: 1; }
 .xp-node.on::before { opacity: 0; }
 .xp-node span { position: absolute; top: 38px; white-space: nowrap; font-size: var(--step-n1); color: var(--text-2); font-variant-numeric: tabular-nums; transition: transform 0.5s var(--ease), color 0.4s; }
+.xp-node:first-child span { left: 22px; }
 .xp-node.on span { color: var(--text); font-weight: 600; transform: translateY(34px); }
 .xp-node:hover::before { transform: scale(1.5); }
 .js-motion .xp-list { position: absolute; left: 0; right: 0; top: 73%; }
