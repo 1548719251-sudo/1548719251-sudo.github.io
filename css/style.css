@@ -451,6 +451,7 @@ main > section, main > footer { position: relative; z-index: 1; }
 }
 .no-motion .end { margin-top: var(--space-section); background: var(--sun); }
 .end { position: relative; overflow: clip; padding-top: calc(var(--nav-h) + var(--space-xl)); }
+.end-intro { margin-top: var(--space-m); max-width: 34em; font-size: var(--step-n1); line-height: 1.75; color: var(--text-2); }
 .end-title { font-size: min(var(--step-5), 8.5vw); line-height: 1.22; letter-spacing: var(--ls-display); font-weight: 500; }
 .end-row { position: relative; z-index: 2; pointer-events: none; }
 .end-row button, .end-row a { pointer-events: auto; }

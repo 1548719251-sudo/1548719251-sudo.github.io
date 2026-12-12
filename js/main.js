@@ -234,7 +234,7 @@
           <span class="case-idx">${p.year ? `${esc(p.year)} — ` : ''}${pad2(i + 1)} / ${pad2(S.projects.length)}</span>
         </div>
         <h3>${esc(p.title)}</h3>
-        ${editorial(p) ? `<p class="case-deck">${esc(p.subtitle)}</p><span class="case-open"><span>查看完整案例</span>${ICON.arrow}</span>` : `<dl class="case-story">${[['起点', p.problem], ['过程', p.approach], ['收获', p.change]].filter((x) => x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`}
+        ${editorial(p) ? `<p class="case-deck">${esc(p.subtitle)}</p><span class="case-open"><span>查看完整案例</span>${ICON.arrow}</span>` : `<dl class="case-story">${[['需求', p.problem], ['方案', p.approach], ['交付', p.change]].filter((x) => x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`}
         ${p.metrics && p.metrics.length ? `<div class="case-results">${p.metrics.slice(0, 3).map((m) => `<div><strong>${esc(m.value)}</strong><span>${esc(m.label)}</span></div>`).join('')}</div>` : ''}
       </div>
       ${caseMedia(p)}
@@ -365,7 +365,7 @@
     )
     .join('');
   $('#xpNodes').innerHTML = years
-    .map((x, i) => `<button class="xp-node" aria-label="${esc(x.period)} ${esc(x.title)}"><span>${i === years.length - 1 && /至今/.test(x.period) ? '现在' : esc(x.period.split('—')[0].trim())}</span></button>`)
+    .map((x, i) => `<button class="xp-node" aria-label="${esc(x.period)} ${esc(x.title)}"><span>${i === years.length - 1 && /至今/.test(x.period) ? '现在' : esc(x.period)}</span></button>`)
     .join('');
   root.style.setProperty('--years', years.length);
 
@@ -378,10 +378,11 @@
       ${P.photo ? `<img src="${esc(P.photo)}" alt="${esc(P.name)}" draggable="false">` : ART.portrait || ''}
     </button>
     <div>
-      <h2 class="sec-title reveal">作品之外，<br>也想介绍一下自己。</h2>
+      <h2 class="sec-title reveal">设计与开发，<br>由我一起推进。</h2>
       <p class="about-intro reveal">${esc(P.intro)}</p>
       <dl class="facts reveal">
-        ${S.now.length ? `<div class="fact"><dt>现在在做</dt><dd><ul class="now-list">${S.now.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></dd></div>` : ''}
+        ${P.status ? `<div class="fact"><dt>合作状态</dt><dd>${esc(P.status)}</dd></div>` : ''}
+        ${S.now.length ? `<div class="fact"><dt>合作方向</dt><dd><ul class="now-list">${S.now.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></dd></div>` : ''}
         <div class="fact"><dt>${esc(P.location || '当地')}时间</dt><dd><span class="clock" id="clock"></span></dd></div>
         ${S.achievements.length ? `<div class="fact"><dt>荣誉与分享</dt><dd><ul class="award-list">${S.achievements.map((a) => `<li><span>${esc(a.year)}</span>${esc(a.text)}</li>`).join('')}</ul></dd></div>` : ''}
       </dl>
@@ -478,7 +479,7 @@
     ].join('');
     const qr = p.qrcode ? `<div class="sd-qr"><img src="${esc(p.qrcode)}" alt="小程序码"><div><strong>扫码体验</strong>打开微信扫一扫</div></div>` : '';
     const photos = (p.photos || []).map((ph) => (typeof ph === 'string' ? { src: ph } : ph));
-    const facts = [['项目背景', p.client], ['我的部分', p.role], ['时间', p.year]].filter((f) => f[1]);
+    const facts = [['项目背景', p.client], ['负责范围', p.role], ['时间', p.year]].filter((f) => f[1]);
     return `
       <div class="sd-head">
         <p class="label">${[p.client, p.year].filter(Boolean).map(esc).join(' · ')}</p>
@@ -486,7 +487,7 @@
         <p>${esc(p.subtitle)}</p>
         ${actions ? `<div class="sd-actions">${actions}</div>` : ''}
       </div>
-      ${p.demoUrl ? `<section class="sd-embed" data-demo-embed hidden aria-label="${esc(p.title)} 交互体验"><div class="sd-embed-bar"><span>亲手体验这个作品</span><a href="${esc(p.demoUrl)}" target="_blank" rel="noopener">单独打开 ${ICON.ext}</a></div><div class="sd-embed-screen"></div><p class="live-note">这是固定内容的作品演示，体验中的操作不会提交到真实服务。</p></section>` : ''}
+      ${p.demoUrl ? `<section class="sd-embed" data-demo-embed hidden aria-label="${esc(p.title)} 交互体验"><div class="sd-embed-bar"><span>体验主要操作流程</span><a href="${esc(p.demoUrl)}" target="_blank" rel="noopener">单独打开 ${ICON.ext}</a></div><div class="sd-embed-screen"></div><p class="live-note">这是固定内容的作品演示，体验中的操作不会提交到真实服务。</p></section>` : ''}
       ${demos.length > 1 ? `<div class="sd-demo-tabs" role="group" aria-label="切换项目演示">${demos.map((v,i) => `<button class="sd-demo-button" data-demo="${i}" aria-pressed="${i === 0}"><small>${pad2(i + 1)}</small><span>${esc(v.label)}</span></button>`).join('')}</div>` : ''}
       <div class="sd-stage${hasVideo ? ' has-video' : ''}${demos.length > 1 ? ' has-demos' : ''}" style="${colors(p)}">
         <div class="sd-row">${hasVideo ? `<video class="sd-video" src="${esc(demo.src)}" ${demo.poster ? `poster="${esc(demo.poster)}"` : ''} controls playsinline preload="metadata" aria-label="${esc(demo.label)} 演示视频"></video>` : p.cover && !(p.screens || []).length ? (editorial(p) ? `<button class="sd-cover-view" data-cover-view aria-label="放大查看${esc(p.title)}"><img src="${esc(p.cover)}" alt="${esc(p.title)} 界面"><span>查看大图 ${ICON.ext}</span></button>` : `<img src="${esc(p.cover)}" alt="" style="border-radius:16px;max-height:70vh">`) : device(p, slides)}${qr}</div>
@@ -495,9 +496,9 @@
       ${demos.length ? `<p class="sd-demo-caption" role="status" aria-live="polite">${esc(demo.caption || demo.label)}</p>` : ''}
       <div class="sd-body">
         <div class="sd-story">
-          ${p.problem ? `<section><h3>${editorial(p) ? '项目背景' : '为什么想做这个作品'}</h3><p class="sd-desc">${esc(p.problem)}</p></section>` : ''}
-          ${p.approach ? `<section><h3>${editorial(p) ? '设计与实现' : '我怎么想、怎么做'}</h3><p class="sd-desc">${esc(p.approach)}</p>${p.highlights && p.highlights.length ? `<ul class="sd-hl">${p.highlights.map((h) => `<li>${ICON.check}<span>${esc(h)}</span></li>`).join('')}</ul>` : ''}</section>` : ''}
-          ${p.change ? `<section><h3>${editorial(p) ? '交付与思考' : '做出了什么，学到了什么'}</h3><p class="sd-desc">${esc(p.change)}</p></section>` : ''}
+          ${p.problem ? `<section><h3>项目需求</h3><p class="sd-desc">${esc(p.problem)}</p></section>` : ''}
+          ${p.approach ? `<section><h3>设计与实现</h3><p class="sd-desc">${esc(p.approach)}</p>${p.highlights && p.highlights.length ? `<ul class="sd-hl">${p.highlights.map((h) => `<li>${ICON.check}<span>${esc(h)}</span></li>`).join('')}</ul>` : ''}</section>` : ''}
+          ${p.change ? `<section><h3>交付内容</h3><p class="sd-desc">${esc(p.change)}</p></section>` : ''}
         </div>
         <dl class="sd-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
       </div>
